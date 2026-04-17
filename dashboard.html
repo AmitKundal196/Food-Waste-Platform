@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 style="text-align:center; margin:20px;">My Dashboard</h2>
+
+<div style="text-align:center; margin-bottom:20px;">
+  <a href="add-food.html" class="btn">+ Add Food</a>
+</div>
+
+<div id="myFoods" class="cards"></div>
+
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (!user) {
+  alert("Please login first");
+  window.location.href = "login.html";
+}
+
+// Fetch all food
+fetch("http://localhost:5000/foods")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("myFoods");
+
+    const myFoods = data.filter(food => food.userId === user._id);
+
+    if (myFoods.length === 0) {
+      container.innerHTML = "<p style='text-align:center;'>No food added yet</p>";
+      return;
+    }
+
+    myFoods.forEach(food => {
+      const div = document.createElement("div");
+      div.className = "card";
+
+      div.innerHTML = `
+        <img src="http://localhost:5000/uploads/${food.image}" width="100%" style="border-radius:10px">
+
+        <h3>${food.title}</h3>
+        <p><b>Quantity:</b> ${food.quantity}</p>
+        <p><b>Location:</b> ${food.location}</p>
+        <p><b>Contact:</b> ${food.contact}</p>
+        <p><b>Status:</b> ${food.status}</p>
+
+        <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+
+          ${food.status === "Requested" ? `
+            <button onclick="acceptFood('${food._id}')" class="btn">Accept</button>
+            <button onclick="rejectFood('${food._id}')" class="btn-outline">Reject</button>
+          ` : ""}
+
+          ${food.status === "Accepted" ? `
+            <button onclick="completeFood('${food._id}')" class="btn">Complete</button>
+            
+          ` : ""}
+          
+
+          <button onclick="deleteFood('${food._id}')" class="btn">Delete</button>
+          <button onclick="editFood('${food._id}')" class="btn-outline">Edit</button>
+
+        </div>
+        
+      `;
+function completeFood(id) {
+  if (!confirm("Mark as completed?")) return;
+
+  fetch(`http://localhost:5000/complete-food/${id}`, {
+    method: "PUT"
+  })
+  .then(res => res.json())
+  .then(data => {
+    showToast(data.message);
+    location.reload();
+  });
+}
+      container.appendChild(div);
+    });
+  });
+
+
+// DELETE
+function deleteFood(id) {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (!confirm("Are you sure you want to delete?")) return;
+
+  fetch(`http://localhost:5000/delete-food/${id}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      userId: user._id
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.message || "Deleted");
+    location.reload();
+  })
+  .catch(err => console.log(err));
+}
+
+// EDIT
+function editFood(id) {
+  const newTitle = prompt("Enter new title:");
+  if (!newTitle) return;
+
+  fetch(`http://localhost:5000/update-food/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ title: newTitle })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.message);
+    location.reload();
+  });
+}
+
+// ACCEPT
+function acceptFood(id) {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  fetch(`http://localhost:5000/accept-food/${id}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      userId: user._id
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.message || "Done");
+    location.reload();
+  })
+  .catch(err => console.log(err));
+}
+// REJECT
+function rejectFood(id) {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  fetch(`http://localhost:5000/reject-food/${id}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      userId: user._id
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.message || "Done");
+    location.reload();
+  });
+}
+
+// COMPLETE
+function completeFood(id) {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  fetch(`http://localhost:5000/complete-food/${id}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      userId: user._id
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.message || "Done");
+    location.reload();
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Food History</title>
+  <link rel="stylesheet" href="food.css">
+</head>
+<body>
+
+<h2 style="text-align:center;">Completed Deliveries</h2>
+
+<div id="historyContainer" class="cards"></div>
+
+<script>
+fetch("http://localhost:5000/foods")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("historyContainer");
+
+    const completed = data.filter(f => f.status === "Completed");
+
+    if (completed.length === 0) {
+      container.innerHTML = "<p>No completed deliveries</p>";
+      return;
+    }
+
+    completed.forEach(food => {
+      const div = document.createElement("div");
+      div.className = "card";
+
+      div.innerHTML = `
+        <img src="http://localhost:5000/uploads/${food.image}">
+        <h3>${food.title}</h3>
+        <p>📍 ${food.location}</p>
+        <p>📦 ${food.quantity}</p>
+        <p style="color:green; font-weight:bold;">Delivered ✅</p>
+      `;
+
+      container.appendChild(div);
+    });
+  });
+</script>
+
+</body>
+</html>

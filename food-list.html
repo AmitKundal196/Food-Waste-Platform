@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Available Food</title>
+  <link rel="stylesheet" href="food.css">
+</head>
+<body>
+<h2>Available Food</h2>
+
+<div class="search-bar">
+  <input type="text" id="searchLocation" placeholder="Search by location">
+  <button onclick="filterFood()">Search</button>
+</div>
+
+<div id="foodContainer" class="cards"></div>
+
+<script src="food.js"></script>
+<script>
+fetch("http://localhost:5000/foods")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("foodList");
+
+    data.forEach(food => {
+      const div = document.createElement("div");
+      div.className = "card";
+
+      div.innerHTML = `
+        <h3>${food.title}</h3>
+        <p><b>Quantity:</b> ${food.quantity}</p>
+        <p><b>Location:</b> ${food.location}</p>
+        <p><b>Contact:</b> ${food.contact}</p>
+      
+      `;
+
+      container.appendChild(div);
+    });
+  });
+</script>
+
+</body>
+</html>
+

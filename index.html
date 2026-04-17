@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodShare - Reduce Food Waste</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">FoodShare</div>
+  
+
+  <ul id="navLinks">
+    <a href="my-requests.html">My Requests</a>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="add-food.html">Donate</a></li>
+    <li><a href="food-list.html">View Food</a></li>
+    <a href="history.html">History</a>
+
+    <!-- DYNAMIC PART -->
+    <li id="loginItem"><a href="login.html">Login</a></li>
+    <li id="signupItem"><a href="signup.html" class="btn">Sign Up</a></li>
+
+    <li id="userItem" style="display:none;">👤 <span id="userName"></span></li>
+    <li id="logoutItem" style="display:none;">
+      <a href="#" id="logoutBtn">Logout</a>
+    </li>
+
+    <li>
+      <button id="themeToggle" class="theme-btn">🌙</button>
+    </li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-container">
+    
+    <div class="hero-text">
+  <h1 id="typeText"></h1>
+      <p>Join a platform that connects donors with people in need.</p>
+
+      <div class="hero-buttons">
+      <a href="add-food.html" a class="btn">Donate Food</a>
+       <a href="dashboard.html"  class="btn-outline">Dashboard</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc">
+    </div>
+
+  </div>
+</section>
+<section class="testimonials">
+  <h2>What People Say</h2>
+
+  <div class="testimonial-container">
+
+    <div class="testimonial-card">
+      <p>"Amazing platform!"</p>
+      <h4>⭐ NGO Volunteer</h4>
+    </div>
+
+    <div class="testimonial-card">
+      <p>"Helped our NGO reach more people."</p>
+      <h4>⭐ Community Leader</h4>
+    </div>
+
+    <div class="testimonial-card">
+      <p>"Very easy and smooth experience."</p>
+      <h4>⭐ Donor</h4>
+    </div>
+
+  </div>
+</section>
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <h2>How It Works</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>📦 Post Food</h3>
+      <p>List surplus food details in seconds.</p>
+    </div>
+
+    <div class="card">
+      <h3>📩 Get Requests</h3>
+      <p>NGOs and people request your food.</p>
+    </div>
+
+    <div class="card">
+      <h3>🚚 Deliver</h3>
+      <p>Ensure food reaches the right people.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <h2>Why Choose Us?</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🌱 Reduce Waste</h3>
+      <p>Minimize food wastage efficiently.</p>
+    </div>
+
+    <div class="card">
+      <h3>🤝 Community Impact</h3>
+      <p>Help people and NGOs nearby.</p>
+    </div>
+
+    <div class="card">
+      <h3>⚡ Fast & Easy</h3>
+      <p>Simple and quick process.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- STATS -->
+<section class="impact">
+  <h2>Our Impact</h2>
+
+  <div class="impact-grid">
+    <div class="impact-box">
+      <h3 class="counter" data-target="500">0</h3>
+      <p>Meals Shared</p>
+    </div>
+
+    <div class="impact-box">
+      <h3 class="counter" data-target="200">0</h3>
+      <p>Donors</p>
+    </div>
+
+    <div class="impact-box">
+      <h3 class="counter" data-target="50">0</h3>
+      <p>NGOs</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Join the Movement</h2>
+  <p>Be part of solving food waste today.</p>
+  <br>
+  <a href="#" class="btn">Get Started</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 FoodShare | Made with ❤️</p>
+</footer>
+
+<!-- ================= JS ================= -->
+ <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const loginItem = document.getElementById("loginItem");
+  const signupItem = document.getElementById("signupItem");
+  const userItem = document.getElementById("userItem");
+  const logoutItem = document.getElementById("logoutItem");
+  const userName = document.getElementById("userName");
+
+  if (user) {
+    loginItem.style.display = "none";
+    signupItem.style.display = "none";
+
+    userItem.style.display = "inline-block";
+    logoutItem.style.display = "inline-block";
+
+    userName.innerText = user.name;
+  }
+
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    localStorage.removeItem("user");
+    window.location.reload();
+  });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const res = await fetch("http://localhost:5000/api/user", {
+      credentials: "include"
+    });
+
+    const data = await res.json();
+
+    if (data && data.name) {
+      document.getElementById("username").innerText = "👤 " + data.name;
+      document.getElementById("loginBtn").style.display = "none";
+    }
+
+  } catch (err) {
+    console.log("User not logged in");
+  }
+});
+</script>
+ <script>
+const counters = document.querySelectorAll(".counter");
+
+counters.forEach(counter => {
+  const update = () => {
+    const target = +counter.getAttribute("data-target");
+    const current = +counter.innerText;
+
+    const increment = target / 100;
+
+    if (current < target) {
+      counter.innerText = Math.ceil(current + increment);
+      setTimeout(update, 20);
+    } else {
+      counter.innerText = target + "+";
+    }
+  };
+
+  update();
+});
+</script>
+
+<script>
+const glow = document.createElement("div");
+glow.classList.add("cursor-glow");
+document.body.appendChild(glow);
+
+document.addEventListener("mousemove", e => {
+  glow.style.left = e.clientX + "px";
+  glow.style.top = e.clientY + "px";
+});</script>
+ <script>
+ const cards = document.querySelectorAll(".card");
+
+window.addEventListener("scroll", () => {
+  cards.forEach(card => {
+    const top = card.getBoundingClientRect().top;
+    if (top < window.innerHeight - 50) {
+      card.style.opacity = "1";
+      card.style.transform = "translateY(0)";
+    }
+  });
+});</script>
+ <script>
+const toggle = document.getElementById("themeToggle");
+
+// load saved theme
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+  toggle.textContent = "☀️";
+}
+
+toggle.onclick = () => {
+  document.body.classList.toggle("dark");
+
+  if (document.body.classList.contains("dark")) {
+    localStorage.setItem("theme", "dark");
+    toggle.textContent = "☀️";
+  } else {
+    localStorage.setItem("theme", "light");
+    toggle.textContent = "🌙";
+  }
+};
+</script>
+ <script>
+const words = [
+  "Reduce Food Waste",
+  "Feed the Needy",
+  "Help Your Community",
+  "Make a Difference"
+];
+
+let i = 0;        // word index
+let j = 0;        // letter index
+let isDeleting = false;
+
+function typeLoop() {
+  const el = document.getElementById("typeText");
+  if (!el) return;
+
+  const currentWord = words[i];
+
+  if (isDeleting) {
+    el.innerHTML = currentWord.substring(0, j--);
+  } else {
+    el.innerHTML = currentWord.substring(0, j++);
+  }
+
+  let speed = isDeleting ? 40 : 80;
+
+  // When word complete
+  if (!isDeleting && j === currentWord.length + 1) {
+    isDeleting = true;
+    speed = 1200; // pause before deleting
+  }
+
+  // When deleted fully
+  else if (isDeleting && j === 0) {
+    isDeleting = false;
+    i = (i + 1) % words.length;
+    speed = 300;
+  }
+
+  setTimeout(typeLoop, speed);
+}
+
+window.addEventListener("DOMContentLoaded", typeLoop);
+</script>
+<script>
+// ================= TYPEWRITER =================
+const text = "Reduce Food Waste, Feed the Needy";
+let i = 0;
+const speed = 40;
+
+function typeEffect() {
+  const el = document.getElementById("typeText");
+  if (!el) return;
+
+  if (i < text.length) {
+    el.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, speed);
+  }
+}
+
+window.addEventListener("DOMContentLoaded", typeEffect);
+
+
+// ================= LOGIN NAV =================
+const user = JSON.parse(localStorage.getItem("user"));
+const nav = document.getElementById("navLinks");
+
+if (user && nav) {
+  nav.innerHTML = `
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="add-food.html">Donate</a></li>
+    <li><a href="food-list.html">View Food</a></li>
+    <li><a href="#">👤 ${user.name}</a></li>
+    <li><a href="#" id="logout">Logout</a></li>
+  `;
+
+  document.getElementById("logout").onclick = () => {
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+  };
+}
+
+
+// ================= SCROLL ANIMATION =================
+const elements = document.querySelectorAll(".card, .stat");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = "1";
+      entry.target.style.transform = "translateY(0)";
+    }
+  });
+}, { threshold: 0.2 });
+
+elements.forEach(el => {
+  el.style.opacity = "0";
+  el.style.transform = "translateY(40px)";
+  el.style.transition = "0.6s ease";
+  observer.observe(el);
+});
+
+
+// ================= COUNTER =================
+function animateCounter(el, target) {
+  let count = 0;
+  const speed = target / 80;
+
+  function update() {
+    count += speed;
+    if (count < target) {
+      el.innerText = Math.floor(count) + "+";
+      requestAnimationFrame(update);
+    } else {
+      el.innerText = target + "+";
+    }
+  }
+
+  update();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".stat h2").forEach(stat => {
+    const value = parseInt(stat.innerText);
+    stat.innerText = "0+";
+    animateCounter(stat, value);
+  });
+});
+
+
+// ================= LIGHT CURSOR (NO LAG) =================
+document.addEventListener("mousemove", e => {
+  const glow = document.querySelector(".cursor-glow");
+  if (!glow) return;
+
+  glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+});
+
+
+// ================= DARK MODE =================
+const toggle = document.getElementById("darkToggle");
+
+if (toggle) {
+  toggle.onclick = () => {
+    document.body.classList.toggle("dark");
+  };
+}
+</script>
+
+</body>
+</html>
